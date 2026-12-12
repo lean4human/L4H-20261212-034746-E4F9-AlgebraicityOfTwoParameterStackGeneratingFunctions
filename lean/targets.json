@@ -24,6 +24,30 @@
           "value": "这个问题考察插入深度与取出深度各自独立取正整数时，栈可排序排列的代数枚举能推广到什么范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty permutation has a zero-step sorting run. Unit depths are admitted independently. Insertion and removal are limited by each stack’s available slots and entries.",
+        "correspondence": {
+          "conclusion": "For every such pair, the ordinary formal generating series for the sortable permutations satisfies a nonzero polynomial with rational coefficients in the series variable and the value variable.",
+          "correspondence": "The stack prefix bounds realize the two position limits. Finite reachability gives sortability, natural cardinality gives length counts, and two successive evaluations express the polynomial identity.",
+          "definitions": "Printed page twenty-three gives the two position-bounded operations. Printed page nineteen specifies sorting to identity. The target encodes their finite runs and counts the finite permutation subtype by length.",
+          "hypotheses": "Insertion and removal depth are arbitrary independent positive integers. Length ranges over all natural numbers and the machine begins with empty stack and output.",
+          "reviewer": "site-review-EjH6Mc5yt-38emBAraiYWIUWIZmqfS7fZkAcrOxCZzs",
+          "scope": "The target addresses Vatter’s full positive-depth question. The nearby basis characterization, basis finiteness and mechanism-based double-two enumeration are separate questions.",
+          "source_statement": "Vincent Vatter asks in Question Five dot Twelve on printed page twenty-seven whether the permutations sortable by a two-parameter stack have an algebraic generating function for every pair of positive depths."
+        },
+        "dependencies": "The target uses Mathlib for lists, permutations, finite reachability, cardinalities, rational power series and polynomial evaluation. The literature enumerations supply context for particular depth pairs.",
+        "domains": "Depths and lengths are natural numbers with positivity required only for depths. The permutations are finite and the coefficient and target rings use rational formal series.",
+        "evidence": {
+          "audit_sha256": "9106feb95042279f413b72fd38aacaac14bb4d3dd0e02c34add38af65fee9e7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1ac3a3fb9350bed64dd089a8c495e219962261261f9dcdb8bd09ee96b64c836f"
+        },
+        "nonvacuity": "Every positive pair permits alternating top insertion and top removal on identity input. The demanded polynomial is explicitly nonzero and has polynomial coefficients in the series variable.",
+        "preparer": "site-publication-3498f13cb3aab6643550f5162910f2ef86a299fa",
+        "reviewer": "site-review-EjH6Mc5yt-38emBAraiYWIUWIZmqfS7fZkAcrOxCZzs",
+        "source_sha256": "46946908aff6126a0eae13657c6d040e74fe2689c1b323ccf9acbd81c6d0fe70",
+        "target_digest": "bccbe9bae82378ef1f2a032ab5260ed319799d1ba1d915fa19853f6b23edc722"
+      },
       "source": {
         "authors": [
           "Vincent Vatter"
@@ -34,7 +58,7 @@
         "revision": "3498f13cb3aab6643550f5162910f2ef86a299fa",
         "sha256": "46946908aff6126a0eae13657c6d040e74fe2689c1b323ccf9acbd81c6d0fe70"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bccbe9bae82378ef1f2a032ab5260ed319799d1ba1d915fa19853f6b23edc722"
     }
   }

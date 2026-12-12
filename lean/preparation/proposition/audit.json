@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A stack of length h has h plus one available slots. The split admits the bottom slot when h is less than the insertion depth.",
+      "clause": "push",
+      "conclusion": "The move consumes exactly the unread head and inserts it before the suffix in the chosen slot while preserving the output.",
+      "definitions": "The stack list runs from top to bottom. The prefix length is the zero-based index of the insertion slot.",
+      "dependencies": "The first disjunct uses lists, concatenation, a length bound and equality of the three state components.",
+      "hypotheses": "The before state has unread head x, and the prefix length is strictly less than the positive insertion depth.",
+      "nonvacuity": "With positive insertion depth the empty prefix witnesses a top insertion whenever some input remains.",
+      "quantifiers": "For any fixed depths and state pair, a push witness specifies the next input symbol and a particular stack split.",
+      "scope_and_credit": "The move is the push rule for Atkinson’s machine as defined by Vatter on printed page twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack has no split containing an entry. A shorter stack supplies only the entries it actually holds.",
+      "clause": "pop",
+      "conclusion": "The operation retains the unread input, deletes the selected entry from the stack and appends it at the end of the output.",
+      "definitions": "The prefix length is the zero-based position of the removed entry, and the output list is ordered by time of append.",
+      "dependencies": "The second disjunct uses list splitting, concatenation and equality. Its own length bound controls removal.",
+      "hypotheses": "The split requires an entry after the prefix, whose length must be strictly less than the positive removal depth.",
+      "nonvacuity": "A nonempty stack always allows a top pop when the removal depth is positive.",
+      "quantifiers": "For each state pair a pop witness chooses a stack entry through a decomposition into a prefix, a symbol and a suffix.",
+      "scope_and_credit": "The move is the pop rule for Atkinson’s machine as defined by Vatter on printed page twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexivity permits the empty input to be sorted in zero steps. Any nonempty input has a different initial and final state.",
+      "clause": "sorting",
+      "conclusion": "The endpoint has empty input and stack and has the identity word as output, matching the sorting direction on printed page nineteen.",
+      "definitions": "A permutation of the finite index type gives its input word by ordered index enumeration. Shifting every index by one gives the paper’s symbols.",
+      "dependencies": "Reflexive transitive closure supplies finite reachability for the two explicit transition rules.",
+      "hypotheses": "The initial state has the full permutation as unread input and both the stack and output empty.",
+      "nonvacuity": "For every length, the identity input has a legal run by alternating top pushes with top pops.",
+      "quantifiers": "A permutation qualifies if there exists a finite sequence of the stated moves between two fixed endpoints.",
+      "scope_and_credit": "The sorting direction comes from Vatter’s printed page nineteen and the operations from Atkinson’s machine as given on page twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subtype sits inside a finite permutation type at every length, including length zero.",
+      "clause": "counting",
+      "conclusion": "The coefficient counts each sortable permutation exactly once even when several operation sequences sort it.",
+      "definitions": "The cardinality counts distinct finite permutations of the indicated length, each with a propositional membership condition.",
+      "dependencies": "The count uses natural cardinality on a subtype of the finite permutation type, so its operands denote finite sets.",
+      "hypotheses": "Membership is precisely the existence of a sorting run with the two bounded moves and the specified endpoints.",
+      "nonvacuity": "For positive depths, a top push followed by a top pop for each input symbol gives membership of the identity permutation.",
+      "quantifiers": "For every pair of depths and every natural length, the count uses the subtype of permutations satisfying sortability.",
+      "scope_and_credit": "Counting by length gives the ordinary enumeration of the permutation class requested by Vatter in Question Five dot Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty instance of the reachability relation uses reflexivity at the state consisting of empty lists.",
+      "clause": "empty-case",
+      "conclusion": "The zero-step sorting run includes the unique empty permutation, so its length-zero count equals one.",
+      "definitions": "There is exactly one permutation of the empty index type, and listing its entries gives an empty list.",
+      "dependencies": "The argument uses finite permutations of the empty type, the reflexive closure and cardinality of the singleton sortable subtype.",
+      "hypotheses": "At length zero the start and end states both consist of three empty lists.",
+      "nonvacuity": "Reflexivity witnesses sortability of the empty permutation, so the constant coefficient corresponds to a genuine member.",
+      "quantifiers": "The natural length domain contains zero for every fixed pair of positive insertion and removal depths.",
+      "scope_and_credit": "Printed page twenty-seven explicitly adopts the empty permutation term for the double-two series. The target uses that counting convention at every depth pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth one is included for either parameter, and zero is excluded separately for each parameter.",
+      "clause": "positive-depths",
+      "conclusion": "Every eligible pair is required to have an algebraic ordinary generating series and can have its own polynomial witness.",
+      "definitions": "The first depth bounds insertion positions and the second bounds removal positions at the top of the same stack.",
+      "dependencies": "The quantifiers restrict the explicitly defined machine and permit a polynomial chosen for the resulting series for that pair.",
+      "hypotheses": "Each depth is at least one, and the pair ranges independently throughout the positive integers.",
+      "nonvacuity": "The pair of two unit depths satisfies the hypotheses, and every positive pair has the sortable identity at every length.",
+      "quantifiers": "The two outer universal quantifiers range independently over natural numbers and precede polynomial existence.",
+      "scope_and_credit": "The positive domain and universal scope are exactly the question asked by Vatter on printed page twenty-seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient comes from the empty permutation and is one. The coefficient constructor starts at index zero.",
+      "clause": "ordinary-series",
+      "conclusion": "The resulting series is the ordinary length-generating function, with its length count as each coefficient.",
+      "definitions": "The coefficient constructor puts the rational image of the count at its corresponding exponent of the formal variable.",
+      "dependencies": "The formal series constructor and the canonical natural-to-rational map give the series entirely through its coefficients.",
+      "hypotheses": "The coefficients are finite counts of permutations sorted by the machine with those fixed depths, taken over all lengths.",
+      "nonvacuity": "The constant term is one, and identity permutations also give at least one sortable permutation at each positive length.",
+      "quantifiers": "For each fixed eligible pair, all natural coefficient indices participate in a single formal power series.",
+      "scope_and_credit": "Ordinary enumeration expresses the generating function meant in Question Five dot Twelve, consistent with the series on the same page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty term participates in the relation. A nonzero inner polynomial retains its distinct coefficients under evaluation at the series variable.",
+      "clause": "algebraicity",
+      "conclusion": "Evaluating the outer polynomial at the counted series after mapping the coefficients yields zero in the rational formal power series ring.",
+      "definitions": "The inner polynomial ring gives rational polynomials in the series variable as coefficients of the outer polynomial in the value variable.",
+      "dependencies": "Clearing a common polynomial denominator gives the equivalence with algebraicity over the rational function field in the fraction field of the formal series ring.",
+      "hypotheses": "The witness polynomial is nonzero. Its coefficients are mapped by evaluation at the formal series variable.",
+      "nonvacuity": "The witness must be nonzero and have polynomial coefficients in the series variable, making the demand a genuine algebraic relation.",
+      "quantifiers": "Polynomial existence is inside the universal depth quantifiers, and the polynomial can vary with the chosen pair.",
+      "scope_and_credit": "The target affirms Vatter’s question for the full positive domain. Atkinson’s and Pantone’s recorded enumerations cover specific parameter families.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1ac3a3fb9350bed64dd089a8c495e219962261261f9dcdb8bd09ee96b64c836f",
+  "repository": "lean4human/L4H-20261212-034746-E4F9-AlgebraicityOfTwoParameterStackGeneratingFunctions",
+  "reviewer_operation": "site-review-EjH6Mc5yt-38emBAraiYWIUWIZmqfS7fZkAcrOxCZzs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover both operations on printed page twenty-three, the sorting direction on page nineteen, and the complete universal question on page twenty-seven. The audit verifies the positive parameter domain, finite permutations counted by length, the empty coefficient, and the nonzero polynomial relation in formal series. The nearby basis questions and the separately stated structural enumeration of the stack whose two depths equal two have separate coordinates. The one-sided enumerations and the reported double-two enumeration supply historical context.",
+  "source_digest": "46946908aff6126a0eae13657c6d040e74fe2689c1b323ccf9acbd81c6d0fe70",
+  "target_id": "proposition"
+}

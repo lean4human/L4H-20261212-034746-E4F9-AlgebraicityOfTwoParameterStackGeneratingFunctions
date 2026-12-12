@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An $(r,s)$-stack can move the next unread entry to any of its first $r$ insertion positions, counted from the top.",
+      "id": "push",
+      "lean_fragment": "(∃ (x : Fin n) (input stackPrefix stackSuffix output : List (Fin n)),\n        stackPrefix.length < r ∧\n        before = (x :: input, stackPrefix ++ stackSuffix, output) ∧\n        after = (input, stackPrefix ++ (x :: stackSuffix), output))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It can also remove any of its first $s$ entries and append it to the output.",
+      "id": "pop",
+      "lean_fragment": "stackPrefix.length < s ∧\n        before = (input, stackPrefix ++ (x :: stackSuffix), output) ∧\n        after = (input, stackPrefix ++ stackSuffix, output ++ [x]))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation of $\\{1,\\ldots,n\\}$ is sortable if some finite sequence of these moves consumes the entire input, empties the stack and produces $1,2,\\ldots,n$.",
+      "id": "sorting",
+      "lean_fragment": "Relation.ReflTransGen step\n      (List.ofFn (fun i : Fin n => π i), [], [])\n      ([], [], List.ofFn (fun i : Fin n => i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_{r,s}(n)$ be the number of permutations of length $n$ sortable by an $(r,s)$-stack.",
+      "id": "counting",
+      "lean_fragment": "let count := fun (r s n : ℕ) =>\n    Nat.card { π : Equiv.Perm (Fin n) // sortable r s n π }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty permutation gives $a_{r,s}(0)=1$.",
+      "id": "empty-case",
+      "lean_fragment": "Relation.ReflTransGen step\n      (List.ofFn (fun i : Fin n => π i), [], [])\n      ([], [], List.ofFn (fun i : Fin n => i))\n  let count := fun (r s n : ℕ) =>\n    Nat.card { π : Equiv.Perm (Fin n) // sortable r s n π }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "algebraic for every pair of positive integers $r,s$?",
+      "id": "positive-depths",
+      "lean_fragment": "∀ r s : ℕ, 1 ≤ r → 1 ≤ s →\n    let F : PowerSeries ℚ := PowerSeries.mk (fun n => (count r s n : ℚ))\n    let coefficientMap : Polynomial ℚ →+* PowerSeries ℚ :=\n      Polynomial.eval₂RingHom (algebraMap ℚ (PowerSeries ℚ))\n        (PowerSeries.X : PowerSeries ℚ)\n    ∃ P : Polynomial (Polynomial ℚ), P ≠ 0 ∧ Polynomial.eval₂ coefficientMap F P = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the ordinary generating function\n$$F_{r,s}(x)=\\sum_{n\\ge 0} a_{r,s}(n)x^n$$",
+      "id": "ordinary-series",
+      "lean_fragment": "let F : PowerSeries ℚ := PowerSeries.mk (fun n => (count r s n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does each such pair admit a nonzero polynomial $P_{r,s}(x,y)\\in\\mathbb{Q}[x,y]$ satisfying $P_{r,s}(x,F_{r,s}(x))=0$ in $\\mathbb{Q}[[x]]$?",
+      "id": "algebraicity",
+      "lean_fragment": "let coefficientMap : Polynomial ℚ →+* PowerSeries ℚ :=\n      Polynomial.eval₂RingHom (algebraMap ℚ (PowerSeries ℚ))\n        (PowerSeries.X : PowerSeries ℚ)\n    ∃ P : Polynomial (Polynomial ℚ), P ≠ 0 ∧ Polynomial.eval₂ coefficientMap F P = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3498f13cb3aab6643550f5162910f2ef86a299fa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines allowed moves and finite sorting runs, counts distinct sortable permutations at each length, and expresses algebraicity as a nonzero polynomial relation for the ordinary generating series of each parameter pair.",
+      "credit": "Vincent Vatter posed the universal question in the second arXiv version. Michael D. Atkinson introduced the machines, established sorting duality, enumerated the one-sided depth-one families, and found the avoidance basis for both depths equal to two. Vatter credits Jay Pantone with proving the enumeration in that last case.",
+      "motivation": "The known enumerations are algebraic for stacks with either depth equal to one and for the stack with both depths equal to two. Vatter asks whether this extends to arbitrary positive insertion and removal depths.",
+      "statement": "Let $a_{r,s}(n)$ be the number of permutations of length $n$ sortable by an $(r,s)$-stack. Is the ordinary generating function\n$$F_{r,s}(x)=\\sum_{n\\ge 0} a_{r,s}(n)x^n$$\nalgebraic for every pair of positive integers $r,s$? Equivalently, does each such pair admit a nonzero polynomial $P_{r,s}(x,y)\\in\\mathbb{Q}[x,y]$ satisfying $P_{r,s}(x,F_{r,s}(x))=0$ in $\\mathbb{Q}[[x]]$?",
+      "title": "Algebraicity of generating functions for permutations sortable by two-parameter stacks"
+    },
+    "zh": {
+      "contribution": "Lean 目标以允许的操作定义有限排序过程，按长度计数不同的可排序排列，并要求每对参数的普通生成级数满足一个非零多项式关系。",
+      "credit": "Vincent Vatter 在 arXiv 第二版明确提出全称问题。Michael D. Atkinson 引入这种栈，建立排序对偶，枚举一侧深度为一的类，并确定双二栈的回避基底。Vatter 将双二栈枚举公式的证明归功于 Jay Pantone。",
+      "motivation": "插入或取出深度有一侧等于一时，以及两侧深度均等于二时，已知的枚举生成函数都是代数的。Vatter 询问这一性质是否推广到任意两个正整数深度。",
+      "statement": "令 $a_{r,s}(n)$ 表示可由 $(r,s)$ 栈排序的长度为 $n$ 的排列数。对每一对正整数 $r,s$，普通生成函数\n$$F_{r,s}(x)=\\sum_{n\\ge 0} a_{r,s}(n)x^n$$\n是否为代数函数？等价地，每一对这样的参数是否都存在非零多项式 $P_{r,s}(x,y)\\in\\mathbb{Q}[x,y]$，使得 $P_{r,s}(x,F_{r,s}(x))=0$ 在 $\\mathbb{Q}[[x]]$ 中成立？",
+      "title": "双参数栈可排序排列的生成函数是否代数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034746-E4F9-AlgebraicityOfTwoParameterStackGeneratingFunctions",
+  "review_scope": {
+    "boundary_cases": "The empty permutation has a zero-step sorting run. Unit depths are admitted independently. Insertion and removal are limited by each stack’s available slots and entries.",
+    "correspondence": {
+      "conclusion": "For every such pair, the ordinary formal generating series for the sortable permutations satisfies a nonzero polynomial with rational coefficients in the series variable and the value variable.",
+      "correspondence": "The stack prefix bounds realize the two position limits. Finite reachability gives sortability, natural cardinality gives length counts, and two successive evaluations express the polynomial identity.",
+      "definitions": "Printed page twenty-three gives the two position-bounded operations. Printed page nineteen specifies sorting to identity. The target encodes their finite runs and counts the finite permutation subtype by length.",
+      "hypotheses": "Insertion and removal depth are arbitrary independent positive integers. Length ranges over all natural numbers and the machine begins with empty stack and output.",
+      "reviewer": "site-review-EjH6Mc5yt-38emBAraiYWIUWIZmqfS7fZkAcrOxCZzs",
+      "scope": "The target addresses Vatter’s full positive-depth question. The nearby basis characterization, basis finiteness and mechanism-based double-two enumeration are separate questions.",
+      "source_statement": "Vincent Vatter asks in Question Five dot Twelve on printed page twenty-seven whether the permutations sortable by a two-parameter stack have an algebraic generating function for every pair of positive depths."
+    },
+    "dependencies": "The target uses Mathlib for lists, permutations, finite reachability, cardinalities, rational power series and polynomial evaluation. The literature enumerations supply context for particular depth pairs.",
+    "domains": "Depths and lengths are natural numbers with positivity required only for depths. The permutations are finite and the coefficient and target rings use rational formal series.",
+    "nonvacuity": "Every positive pair permits alternating top insertion and top removal on identity input. The demanded polynomial is explicitly nonzero and has polynomial coefficients in the series variable.",
+    "preparer": "site-publication-3498f13cb3aab6643550f5162910f2ef86a299fa",
+    "reviewer": "site-review-EjH6Mc5yt-38emBAraiYWIUWIZmqfS7fZkAcrOxCZzs",
+    "source_sha256": "46946908aff6126a0eae13657c6d040e74fe2689c1b323ccf9acbd81c6d0fe70",
+    "target_digest": "bccbe9bae82378ef1f2a032ab5260ed319799d1ba1d915fa19853f6b23edc722"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincent Vatter"
+    ],
+    "locator": "Second arXiv version, Section Five, Question Five dot Twelve, printed and PDF page twenty-seven.",
+    "path": "README.md",
+    "prior_credit": "Michael D. Atkinson introduced the machine, established sorting duality, and enumerated the classes with either depth equal to one. For depths both equal to two, Atkinson established the avoidance basis and reported a conjecture from the OEIS Superseeker. Vatter records that Jay Pantone proved this special-case enumeration by Combinatorial Exploration using the basis.",
+    "revision": "3498f13cb3aab6643550f5162910f2ef86a299fa",
+    "sha256": "46946908aff6126a0eae13657c6d040e74fe2689c1b323ccf9acbd81c6d0fe70"
+  },
+  "source_digest": "46946908aff6126a0eae13657c6d040e74fe2689c1b323ccf9acbd81c6d0fe70",
+  "sources": {
+    "README.md": {
+      "sha256": "46946908aff6126a0eae13657c6d040e74fe2689c1b323ccf9acbd81c6d0fe70"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let sortable := fun (r s n : ℕ) (π : Equiv.Perm (Fin n)) =>\n    let State := List (Fin n) × List (Fin n) × List (Fin n)\n    let step : State → State → Prop := fun before after =>\n      (∃ (x : Fin n) (input stackPrefix stackSuffix output : List (Fin n)),\n        stackPrefix.length < r ∧\n        before = (x :: input, stackPrefix ++ stackSuffix, output) ∧\n        after = (input, stackPrefix ++ (x :: stackSuffix), output)) ∨\n      (∃ (x : Fin n) (input stackPrefix stackSuffix output : List (Fin n)),\n        stackPrefix.length < s ∧\n        before = (input, stackPrefix ++ (x :: stackSuffix), output) ∧\n        after = (input, stackPrefix ++ stackSuffix, output ++ [x]))\n    Relation.ReflTransGen step\n      (List.ofFn (fun i : Fin n => π i), [], [])\n      ([], [], List.ofFn (fun i : Fin n => i))\n  let count := fun (r s n : ℕ) =>\n    Nat.card { π : Equiv.Perm (Fin n) // sortable r s n π }\n  ∀ r s : ℕ, 1 ≤ r → 1 ≤ s →\n    let F : PowerSeries ℚ := PowerSeries.mk (fun n => (count r s n : ℚ))\n    let coefficientMap : Polynomial ℚ →+* PowerSeries ℚ :=\n      Polynomial.eval₂RingHom (algebraMap ℚ (PowerSeries ℚ))\n        (PowerSeries.X : PowerSeries ℚ)\n    ∃ P : Polynomial (Polynomial ℚ), P ≠ 0 ∧ Polynomial.eval₂ coefficientMap F P = 0\n",
+    "state": "preparing",
+    "target_digest": "bccbe9bae82378ef1f2a032ab5260ed319799d1ba1d915fa19853f6b23edc722"
+  },
+  "target_id": "proposition"
+}
